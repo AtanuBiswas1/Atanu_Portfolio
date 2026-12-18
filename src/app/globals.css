@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: #070708;
+  --color-chassis: #111113;
+  --color-structure: #242429;
+  --color-signal: #f4f4f5;
+  --color-muted: #9898a1;
+  --color-indicator: #f97316;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-signal);
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-signal);
+  }
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes chassisFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-chassis-enter {
+  animation: chassisFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1.1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-chassis-enter,
+  .animate-cursor-blink {
+    animation: none;
+  }
+}
