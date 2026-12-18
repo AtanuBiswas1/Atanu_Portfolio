@@ -63,9 +63,14 @@ npm run build
 npm start
 ```
 
-## Customizing Content
+## Customizing Content (Code or `/admin` UI — Zero Database)
 
-Edit [`src/data/portfolio.ts`](src/data/portfolio.ts):
+You can update everything in two ways:
+
+1. **In code:** Edit [`src/data/portfolio.json`](src/data/portfolio.json) directly (and replace `public/Atanu_Biswas_Resume.pdf` if you want a custom PDF).
+2. **In browser UI (`/admin`):** Open `/admin`, enter your `ADMIN_PASSWORD`, edit any section, and click **Save & Publish**:
+   - **On localhost:** Saves directly to `src/data/portfolio.json`.
+   - **On Vercel (zero database):** Set `ADMIN_PASSWORD`, `GITHUB_TOKEN` (fine-grained token with `Contents: Read & Write` on this repo), `GITHUB_OWNER`, `GITHUB_REPO`, and `GITHUB_BRANCH` in Vercel Environment Variables (see [`.env.example`](.env.example)). Saving commits `src/data/portfolio.json` to GitHub and triggers an automatic Vercel redeploy so every visitor sees your changes.
 
 - **Add a new company:** Set `endDate: "YYYY-MM"` on your previous role and append a new entry with `startDate: "YYYY-MM"` and `endDate: null` to `experiences`. Total experience across all entries updates automatically.
 - **Add or edit projects:** Update `projects` with `repoUrl` (Code) and optional `liveUrl` (Live).

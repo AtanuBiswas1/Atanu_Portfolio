@@ -4,6 +4,7 @@ import {
   BookOpen,
   Cpu,
   Database,
+  FileDown,
   Globe,
   Github,
   GraduationCap,
@@ -98,6 +99,14 @@ export default function HomePage() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2.5">
+          <a
+            href={identity.resumeUrl}
+            download="Atanu_Biswas_Resume.pdf"
+            className="inline-flex items-center gap-2 border border-indicator bg-indicator px-4 py-3 text-xs font-bold uppercase tracking-widest text-void transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
+          >
+            <FileDown className="h-3.5 w-3.5" />
+            Resume
+          </a>
           <a
             href={`mailto:${identity.email}`}
             className="inline-flex items-center gap-2 border border-structure bg-chassis px-4 py-3 text-xs font-bold uppercase tracking-widest text-signal transition-all duration-200 hover:-translate-y-0.5 hover:border-indicator hover:bg-indicator hover:text-void"
@@ -472,8 +481,17 @@ export default function HomePage() {
           </a>
         </div>
 
-        <div className="text-[10px] uppercase tracking-[0.28em] text-muted">
-          {identity.name} · {identity.lastUpdated}
+        <div className="flex items-center gap-4 text-[10px] uppercase tracking-[0.28em] text-muted">
+          <Link
+            href="/admin"
+            className="transition-colors hover:text-indicator"
+          >
+            Admin
+          </Link>
+          <span>·</span>
+          <span>
+            {identity.name} · {identity.lastUpdated}
+          </span>
         </div>
       </footer>
     </ChassisShell>
